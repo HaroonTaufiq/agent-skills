@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills catalogue</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f5f0; --surface: #ffffff; --surface-2: #efebe3;
+    --text: #1f1c17; --text-muted: #5b544a; --border: #d9d2c5; --border-strong: #8a8173;
+    --accent: #a24f32; --on-accent: #ffffff; --focus: #1d5fbf;
+    --tier-always: #1f6b3a; --tier-core: #1d5fbf; --tier-domain: #6b4ea0;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+    --fs-small: 0.8125rem; --fs-body: 0.9375rem; --fs-title: 1.0625rem; --fs-heading: 1.5rem;
+    --r-sm: 6px; --r-md: 10px; --r-pill: 999px;
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --surface: #221e18; --surface-2: #2c271f;
+      --text: #f2e9d8; --text-muted: #bfb29b; --border: #3d362b; --border-strong: #8e826e;
+      --accent: #e08a6a; --on-accent: #1b1612; --focus: #7fb0ff;
+      --tier-always: #7fcf96; --tier-core: #8fb8ff; --tier-domain: #c8a8f0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-body)/1.5 var(--font-ui); }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: var(--space-4); top: var(--space-4); background: var(--surface); padding: var(--space-2) var(--space-3); z-index: 10; }
+  header { padding: var(--space-6) var(--space-5) var(--space-4); max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: var(--fs-heading); margin: 0 0 var(--space-1); }
+  header p { margin: 0; color: var(--text-muted); }
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .controls-inner { max-width: 1200px; margin: 0 auto; padding: var(--space-3) var(--space-5); display: grid; gap: var(--space-3); }
+  .search label { display: block; font-size: var(--fs-small); color: var(--text-muted); margin-bottom: var(--space-1); }
+  .search input { width: 100%; font: inherit; font-size: max(16px, 1rem); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--text); }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  legend { font-size: var(--fs-small); color: var(--text-muted); padding: 0; margin-bottom: var(--space-1); width: 100%; }
+  .chip { font: inherit; font-size: var(--fs-small); min-height: 32px; padding: var(--space-1) var(--space-3); border-radius: var(--r-pill); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+  .chip:hover { background: var(--surface-2); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  @media (pointer: coarse) { .chip, .copy { min-height: 44px; } }
+  main { max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-5) var(--space-6); }
+  #status { color: var(--text-muted); font-size: var(--fs-small); margin: 0 0 var(--space-4); }
+  section + section { margin-top: var(--space-6); }
+  h2 { font-size: var(--fs-title); margin: 0; }
+  .cat-desc { color: var(--text-muted); margin: 0 0 var(--space-3); font-size: var(--fs-small); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+  .card { min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; }
+  .card-head { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
+  h3 { font-size: var(--fs-body); margin: 0; }
+  .badge { font-size: var(--fs-small); padding: 0 var(--space-2); border-radius: var(--r-pill); border: 1px solid currentColor; }
+  .t-always { color: var(--tier-always); } .t-core { color: var(--tier-core); } .t-domain { color: var(--tier-domain); }
+  .own { color: var(--text-muted); font-size: var(--fs-small); }
+  .use { margin: 0; }
+  .meta { font-size: var(--fs-small); color: var(--text-muted); margin: 0; overflow-wrap: anywhere; }
+  .cmd { display: flex; gap: var(--space-2); align-items: stretch; }
+  .cmd code { flex: 1; min-width: 0; font: var(--fs-small)/1.4 var(--font-mono); background: var(--surface-2); padding: var(--space-2); border-radius: var(--r-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy { font: inherit; font-size: var(--fs-small); min-width: 64px; min-height: 32px; border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--text); cursor: pointer; }
+  .copy:hover { background: var(--surface-2); }
+  .empty { color: var(--text-muted); font-style: italic; margin: 0; }
+  @media (max-width: 600px) {
+    header, .controls-inner, main { padding-left: var(--space-3); padding-right: var(--space-3); }
+    .controls { position: static; } /* the filter bar is ~600px tall on a phone; pinned, it would hide the results */
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+  <h1>Skills catalogue</h1>
+  <p>Every skill is a reference to its upstream source. Generated from <code>catalog.json</code>; regenerate with <code>node scripts/catalog.mjs render</code>.</p>
+</header>
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search">
+      <label for="q">Search name, purpose or source</label>
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. postgres, contrast, debugging">
+    </div>
+    <fieldset id="tiers"><legend>Tier</legend></fieldset>
+    <fieldset id="cats"><legend>Category</legend></fieldset>
+  </div>
+</div>
+<main id="results" tabindex="-1">
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+<script>
+  const DATA = /*__DATA__*/null;
+  const state = { q: '', tier: 'all', cat: 'all' };
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+  function chips(container, key, options) {
+    for (const [value, label] of options) {
+      const b = el('button', { type: 'button', className: 'chip', textContent: label });
+      b.setAttribute('aria-pressed', String(state[key] === value));
+      b.addEventListener('click', () => {
+        state[key] = value;
+        container.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+        draw();
+      });
+      container.append(b);
+    }
+  }
+  chips($('#tiers'), 'tier', [['all', 'All'], ['always', 'Always'], ['core', 'Core'], ['domain', 'Domain']]);
+  chips($('#cats'), 'cat', [['all', 'All'], ...Object.keys(DATA.categories).map((c) => [c, c])]);
+
+  function card(s) {
+    const copy = el('button', { type: 'button', className: 'copy', textContent: 'Copy' });
+    copy.setAttribute('aria-label', `Copy install command for ${s.name}`);
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(s.cmd); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Select it'; }
+      setTimeout(() => (copy.textContent = 'Copy'), 1600);
+    });
+    const head = el('div', { className: 'card-head' },
+      el('h3', { textContent: s.name }),
+      el('span', { className: `badge t-${s.tier}`, textContent: s.tier }),
+      ...(s.own ? [el('span', { className: 'own', textContent: 'own' })] : []));
+    const src = el('a', { href: `https://github.com/${s.source}`, textContent: s.source, rel: 'noopener' });
+    return el('li', { className: 'card' }, head,
+      el('p', { className: 'use', textContent: s.use_when }),
+      el('p', { className: 'meta' }, 'Source: ', src, `  ·  ${s.type}  ·  checked ${s.verified}`),
+      ...(s.note ? [el('p', { className: 'meta', textContent: s.note })] : []),
+      el('div', { className: 'cmd' }, el('code', { textContent: s.cmd }), copy),
+      ...(s.other_agents ? [el('p', { className: 'meta', textContent: `Other agents: ${s.other_agents}` })] : []));
+  }
+
+  function draw() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const match = (s) => (state.tier === 'all' || s.tier === state.tier)
+      && (state.cat === 'all' || s.category === state.cat)
+      && words.every((w) => [s.name, s.category, DATA.categories[s.category], s.use_when, s.source, s.note].join(' ').toLowerCase().includes(w));
+    const hits = DATA.skills.filter(match);
+    const list = $('#list');
+    list.replaceChildren();
+    for (const [cid, label] of Object.entries(DATA.categories)) {
+      if (state.cat !== 'all' && state.cat !== cid) continue;
+      const rows = hits.filter((s) => s.category === cid);
+      if (!rows.length && (words.length || state.tier !== 'all')) continue;
+      list.append(el('section', {},
+        el('h2', { textContent: cid }),
+        el('p', { className: 'cat-desc', textContent: label }),
+        rows.length ? el('ul', { className: 'grid' }, ...rows.map(card)) : el('p', { className: 'empty', textContent: 'Nothing catalogued yet.' })));
+    }
+    $('#status').textContent = `${hits.length} of ${DATA.skills.length} skills shown`;
+  }
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; draw(); });
+  draw();
+</script>
+</body>
+</html>

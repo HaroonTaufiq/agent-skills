@@ -1,0 +1,214 @@
+{
+  "$comment": "The catalogue. One entry per skill, stored as a REFERENCE to its upstream source, never a copy. Edit here, then run `node scripts/catalog.mjs render`. Tiers: always = every machine and agent; core = most weeks, installed globally per machine; domain = install in a project when needed.",
+  "categories": {
+    "meta": "Finding, installing and improving skills",
+    "workflow": "How the agent plans, debugs, reviews and ships",
+    "frontend-ui": "Building and refining interfaces",
+    "design-system": "Tokens, components, visual direction",
+    "accessibility": "WCAG checks and assistive-tech behaviour",
+    "performance": "Core Web Vitals, loading, runtime cost",
+    "database": "Schemas, SQL, Postgres, Supabase",
+    "backend": "APIs, services, jobs, integrations",
+    "system-design": "Architecture, trade-offs, scaling",
+    "codebase-understanding": "Mapping and explaining large codebases",
+    "security": "Security review and hardening",
+    "docs-knowledge": "Notes, docs, knowledge bases"
+  },
+  "skills": [
+    {
+      "name": "skill-catalog",
+      "category": "meta",
+      "tier": "always",
+      "type": "agent-skill",
+      "source": "HaroonTaufiq/agent-skills",
+      "skill": "skill-catalog",
+      "own": true,
+      "use_when": "Asking which skill fits a task, or adding a skill to this catalogue.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "log-papercut",
+      "category": "meta",
+      "tier": "always",
+      "type": "agent-skill",
+      "source": "HaroonTaufiq/agent-skills",
+      "skill": "log-papercut",
+      "own": true,
+      "use_when": "The agent hits friction: a skill, tool or doc that is wrong, broken or misleading.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "find-skills",
+      "category": "meta",
+      "tier": "always",
+      "type": "agent-skill",
+      "source": "vercel-labs/skills",
+      "skill": "find-skills",
+      "use_when": "Nothing in this catalogue fits; search the public skills.sh directory.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "superpowers",
+      "category": "workflow",
+      "tier": "core",
+      "type": "claude-plugin",
+      "source": "obra/superpowers",
+      "plugin": "superpowers@claude-plugins-official",
+      "marketplace": "anthropics/claude-plugins-official",
+      "use_when": "Brainstorming, writing plans, TDD, systematic debugging, code review, finishing a branch.",
+      "other_agents": "npx skills add obra/superpowers -g",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "ui-upgrade",
+      "category": "frontend-ui",
+      "tier": "core",
+      "type": "agent-skill",
+      "source": "HaroonTaufiq/agent-skills",
+      "skill": "ui-upgrade",
+      "own": true,
+      "use_when": "Auditing, upgrading or building UI in any app: evidence-based audit, local vs global scope, tokens, WCAG 2.2 AA, batch verification.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "modern-web-guidance",
+      "category": "frontend-ui",
+      "tier": "core",
+      "type": "agent-skill",
+      "source": "GoogleChrome/modern-web-guidance",
+      "skill": "modern-web-guidance",
+      "use_when": "Before writing HTML/CSS/client JS patterns: dialogs, popovers, forms, container queries, CWV.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "impeccable",
+      "category": "design-system",
+      "tier": "core",
+      "type": "claude-plugin",
+      "source": "pbakaus/impeccable",
+      "plugin": "impeccable@impeccable",
+      "marketplace": "pbakaus/impeccable",
+      "use_when": "Design critique, audit, polish, typography, colour, motion; documenting a design system (DESIGN.md).",
+      "other_agents": "npx skills add pbakaus/impeccable --skill impeccable -g",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "frontend-design",
+      "category": "design-system",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "anthropics/claude-plugins-official",
+      "plugin": "frontend-design@claude-plugins-official",
+      "marketplace": "anthropics/claude-plugins-official",
+      "use_when": "Choosing a NEW visual identity (greenfield or rebrand). Not for refining an existing brand.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "web-design-guidelines",
+      "category": "design-system",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "vercel-labs/agent-skills",
+      "skill": "web-design-guidelines",
+      "use_when": "Reviewing UI against a broad web interface guideline list.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "react-best-practices",
+      "category": "frontend-ui",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "vercel-labs/agent-skills",
+      "skill": "react-best-practices",
+      "use_when": "React / Next.js performance and patterns in a React codebase.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "a11y-debugging",
+      "category": "accessibility",
+      "tier": "core",
+      "type": "claude-plugin",
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "plugin": "chrome-devtools-mcp@chrome-devtools-plugins",
+      "marketplace": "ChromeDevTools/chrome-devtools-mcp",
+      "use_when": "Checking a rendered page's accessibility tree, names, contrast and focus in Chrome.",
+      "other_agents": "npx skills add ChromeDevTools/chrome-devtools-mcp --skill a11y-debugging -g",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "debug-optimize-lcp",
+      "category": "performance",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "skill": "debug-optimize-lcp",
+      "use_when": "Diagnosing slow Largest Contentful Paint with a Chrome performance trace.",
+      "note": "Also bundled in the chrome-devtools-mcp Claude plugin.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "supabase",
+      "category": "database",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "supabase/agent-skills",
+      "skill": "supabase",
+      "use_when": "Working with Supabase: auth, storage, edge functions, client setup, CLI.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "category": "database",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "supabase/agent-skills",
+      "skill": "supabase-postgres-best-practices",
+      "use_when": "Writing or reviewing Postgres schemas, migrations, RLS policies and indexes.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "understand-anything",
+      "category": "codebase-understanding",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "Egonex-AI/Understand-Anything",
+      "plugin": "understand-anything@understand-anything",
+      "marketplace": "Egonex-AI/Understand-Anything",
+      "use_when": "Onboarding to an unfamiliar codebase: interactive knowledge graph, guided tours, explanations.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "graphify",
+      "category": "codebase-understanding",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "Graphify-Labs/graphify",
+      "skill": "graphify",
+      "use_when": "Turning a folder of code, docs or papers into a queryable knowledge graph.",
+      "note": "Formerly safishamsi/graphify. Check its README for runtime requirements before first use.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "security-audit",
+      "category": "security",
+      "tier": "core",
+      "type": "agent-skill",
+      "source": "cloudflare/security-audit-skill",
+      "skill": "security-audit",
+      "use_when": "Security review of code or a change.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "obsidian",
+      "category": "docs-knowledge",
+      "tier": "core",
+      "type": "claude-plugin",
+      "source": "kepano/obsidian-skills",
+      "plugin": "obsidian@obsidian-skills",
+      "marketplace": "kepano/obsidian-skills",
+      "use_when": "Reading or writing Obsidian notes, Bases, Canvas; clipping web pages to Markdown.",
+      "other_agents": "npx skills add kepano/obsidian-skills -g",
+      "verified": "2026-12-04"
+    }
+  ]
+}
