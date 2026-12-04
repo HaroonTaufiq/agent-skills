@@ -110,6 +110,19 @@ function cmd(name, project) {
 }
 
 // ---------- install ----------
+let _known
+function knownMarketplaces() {
+  if (_known) return _known
+  _known = new Set()
+  try {
+    const out = execFileSync('claude', ['plugin', 'marketplace', 'list', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    for (const m of JSON.parse(out)) _known.add(m.name)
+  } catch {
+    // No claude CLI or an older one without --json: fall back to always adding.
+  }
+  return _known
+}
+
 function install({ tiers, agents, dryRun }) {
   const cat = load()
   const picked = cat.skills.filter((e) => tiers.includes(e.tier))
@@ -124,7 +137,10 @@ function install({ tiers, agents, dryRun }) {
       steps.push(['npx', ['-y', 'skills', 'add', from, ...skillArgs, '-g', '-y', ...agents.flatMap((a) => ['-a', a])]])
     } else if (e.type === 'claude-plugin') {
       if (wantsClaude) {
-        steps.push(['claude', ['plugin', 'marketplace', 'add', e.marketplace]])
+        // A marketplace that is already registered (under any source URL) is skipped: re-adding it
+        // fails when the existing entry uses a git URL, and can time out on large repos.
+        const mkt = e.plugin.split('@')[1]
+        if (!knownMarketplaces().has(mkt)) steps.push(['claude', ['plugin', 'marketplace', 'add', e.marketplace]])
         steps.push(['claude', ['plugin', 'install', e.plugin]])
       }
       if (nonClaude.length && e.other_agents) {
