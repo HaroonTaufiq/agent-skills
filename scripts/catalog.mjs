@@ -59,7 +59,7 @@ function check({ remote }) {
     const tree = (repo) => {
       if (!trees.has(repo)) {
         try {
-          const out = execFileSync('gh', ['api', `repos/${repo}/git/trees/HEAD?recursive=1`, '-q', '.tree[].path'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+          const out = execFileSync('gh', ['api', `repos/${repo}/git/trees/HEAD?recursive=1`, '-q', '.tree[].path'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
           trees.set(repo, out.split('\n'))
         } catch {
           trees.set(repo, null)

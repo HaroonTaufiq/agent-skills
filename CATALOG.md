@@ -22,6 +22,8 @@ How the agent plans, debugs, reviews and ships
 | Skill | Tier | Use when | Install |
 | --- | --- | --- | --- |
 | [superpowers](https://github.com/obra/superpowers) | core | Brainstorming, writing plans, TDD, systematic debugging, code review, finishing a branch. | `claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install superpowers@claude-plugins-official` |
+| [vitest](https://github.com/antfu/skills) | core | Writing or debugging Vitest tests, mocks, fixtures or coverage configuration. | `npx skills add antfu/skills --skill vitest -g` |
+| [property-based-testing](https://github.com/trailofbits/skills) | domain | Testing pure functions with invariants (mappers, parsers, serializers, money calculations) using fast-check. | `npx skills add trailofbits/skills --skill property-based-testing` |
 
 ## frontend-ui
 
@@ -72,13 +74,28 @@ Schemas, SQL, Postgres, Supabase
 
 APIs, services, jobs, integrations
 
-_Nothing yet._
+| Skill | Tier | Use when | Install |
+| --- | --- | --- | --- |
+| [webhook-handler-patterns](https://github.com/hookdeck/webhook-skills) | domain | Writing or reviewing a webhook route handler: signature verification first, idempotency, retries, out-of-order and replayed events. | `npx skills add hookdeck/webhook-skills --skill webhook-handler-patterns` |
+| [sentry](https://github.com/getsentry/plugin-claude) | domain | Adding or fixing Sentry instrumentation and cron monitors, or debugging a Sentry issue end to end. | `claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install sentry@claude-plugins-official` |
+| [upstash](https://github.com/upstash/skills) | domain | Rate limiting an endpoint, caching with Upstash Redis, or moving background work to QStash or Upstash Workflow. | `claude plugin marketplace add upstash/skills && claude plugin install upstash@upstash` |
+| [redis-best-practices](https://github.com/upstash/skills) | domain | Reviewing Redis key design, TTL and eviction choices, batching, or Redis performance on any engine. | `npx skills add upstash/skills --skill redis-best-practices` |
+| [redis-development](https://github.com/redis/agent-skills) | domain | Redis data-structure choice, key naming, connection pooling and latency triage with TCP Redis clients. | `claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install redis-development@claude-plugins-official` |
+| [api-design-principles](https://github.com/wshobson/agents) | domain | Designing a new REST endpoint or webhook payload, or reviewing error format, pagination and versioning. | `npx skills add wshobson/agents --skill api-design-principles` |
+| [vercel](https://github.com/vercel/vercel-plugin) | domain | Changing Vercel cron schedules, function duration or memory, or adding @vercel/otel tracing. | `claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install vercel@claude-plugins-official` |
+| [otel-instrumentation](https://github.com/dash0hq/agent-skills) | domain | Adding custom OpenTelemetry spans or metrics, or choosing semantic-convention attribute names. | `npx skills add dash0hq/agent-skills --skill otel-instrumentation` |
 
 ## system-design
 
 Architecture, trade-offs, scaling
 
-_Nothing yet._
+| Skill | Tier | Use when | Install |
+| --- | --- | --- | --- |
+| [system-design](https://github.com/wondelai/skills) | domain | Designing a new subsystem or asking whether it will scale: capacity estimates, caching, queues, rate limiters. | `npx skills add wondelai/skills --skill system-design` |
+| [ddia-systems](https://github.com/wondelai/skills) | domain | Data-layer trade-offs: isolation levels, consistency vs availability, replication, outbox and event streams. | `npx skills add wondelai/skills --skill ddia-systems` |
+| [documentation-and-adrs](https://github.com/addyosmani/agent-skills) | domain | Recording a design decision as an ADR, or checking whether docs and ADRs still match the code. | `npx skills add addyosmani/agent-skills --skill documentation-and-adrs` |
+| [contract-first](https://github.com/affaan-m/ECC) | domain | Keeping an API, webhook or event payload in sync between producer and consumer with one machine-checked schema. | `npx skills add affaan-m/ECC --skill contract-first` |
+| [c4-architecture](https://github.com/softaworks/agent-toolkit) | domain | Drawing architecture, system-context or container diagrams in Mermaid. | `npx skills add softaworks/agent-toolkit --skill c4-architecture` |
 
 ## codebase-understanding
 
@@ -96,6 +113,8 @@ Security review and hardening
 | Skill | Tier | Use when | Install |
 | --- | --- | --- | --- |
 | [security-audit](https://github.com/cloudflare/security-audit-skill) | core | Security review of code or a change. | `npx skills add cloudflare/security-audit-skill --skill security-audit -g` |
+| [security-review](https://github.com/getsentry/skills) | domain | Second-opinion security review of a backend branch, especially authentication and authorization paths. | `npx skills add getsentry/skills --skill security-review` |
+| [security-threat-model](https://github.com/openai/skills) | domain | Threat modelling a feature design: trust boundaries, assets, abuse paths and mitigations. | `npx skills add openai/skills --skill security-threat-model` |
 
 ## docs-knowledge
 

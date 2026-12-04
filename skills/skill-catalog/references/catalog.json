@@ -209,6 +209,180 @@
       "use_when": "Reading or writing Obsidian notes, Bases, Canvas; clipping web pages to Markdown.",
       "other_agents": "npx skills add kepano/obsidian-skills -g",
       "verified": "2026-12-04"
+    },
+    {
+      "name": "webhook-handler-patterns",
+      "category": "backend",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "hookdeck/webhook-skills",
+      "skill": "webhook-handler-patterns",
+      "use_when": "Writing or reviewing a webhook route handler: signature verification first, idempotency, retries, out-of-order and replayed events.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "sentry",
+      "category": "backend",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "getsentry/plugin-claude",
+      "plugin": "sentry@claude-plugins-official",
+      "marketplace": "anthropics/claude-plugins-official",
+      "use_when": "Adding or fixing Sentry instrumentation and cron monitors, or debugging a Sentry issue end to end.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "upstash",
+      "category": "backend",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "upstash/skills",
+      "plugin": "upstash@upstash",
+      "marketplace": "upstash/skills",
+      "use_when": "Rate limiting an endpoint, caching with Upstash Redis, or moving background work to QStash or Upstash Workflow.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "redis-best-practices",
+      "category": "backend",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "upstash/skills",
+      "skill": "redis-best-practices",
+      "use_when": "Reviewing Redis key design, TTL and eviction choices, batching, or Redis performance on any engine.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "redis-development",
+      "category": "backend",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "redis/agent-skills",
+      "plugin": "redis-development@claude-plugins-official",
+      "marketplace": "anthropics/claude-plugins-official",
+      "use_when": "Redis data-structure choice, key naming, connection pooling and latency triage with TCP Redis clients.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "api-design-principles",
+      "category": "backend",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "wshobson/agents",
+      "skill": "api-design-principles",
+      "use_when": "Designing a new REST endpoint or webhook payload, or reviewing error format, pagination and versioning.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "vercel",
+      "category": "backend",
+      "tier": "domain",
+      "type": "claude-plugin",
+      "source": "vercel/vercel-plugin",
+      "plugin": "vercel@claude-plugins-official",
+      "marketplace": "anthropics/claude-plugins-official",
+      "use_when": "Changing Vercel cron schedules, function duration or memory, or adding @vercel/otel tracing.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "otel-instrumentation",
+      "category": "backend",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "dash0hq/agent-skills",
+      "skill": "otel-instrumentation",
+      "use_when": "Adding custom OpenTelemetry spans or metrics, or choosing semantic-convention attribute names.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "vitest",
+      "category": "workflow",
+      "tier": "core",
+      "type": "agent-skill",
+      "source": "antfu/skills",
+      "skill": "vitest",
+      "use_when": "Writing or debugging Vitest tests, mocks, fixtures or coverage configuration.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "property-based-testing",
+      "category": "workflow",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "trailofbits/skills",
+      "skill": "property-based-testing",
+      "use_when": "Testing pure functions with invariants (mappers, parsers, serializers, money calculations) using fast-check.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "security-review",
+      "category": "security",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "getsentry/skills",
+      "skill": "security-review",
+      "use_when": "Second-opinion security review of a backend branch, especially authentication and authorization paths.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "system-design",
+      "category": "system-design",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "wondelai/skills",
+      "skill": "system-design",
+      "use_when": "Designing a new subsystem or asking whether it will scale: capacity estimates, caching, queues, rate limiters.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "ddia-systems",
+      "category": "system-design",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "wondelai/skills",
+      "skill": "ddia-systems",
+      "use_when": "Data-layer trade-offs: isolation levels, consistency vs availability, replication, outbox and event streams.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "documentation-and-adrs",
+      "category": "system-design",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "addyosmani/agent-skills",
+      "skill": "documentation-and-adrs",
+      "use_when": "Recording a design decision as an ADR, or checking whether docs and ADRs still match the code.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "security-threat-model",
+      "category": "security",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "openai/skills",
+      "skill": "security-threat-model",
+      "use_when": "Threat modelling a feature design: trust boundaries, assets, abuse paths and mitigations.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "contract-first",
+      "category": "system-design",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "affaan-m/ECC",
+      "skill": "contract-first",
+      "use_when": "Keeping an API, webhook or event payload in sync between producer and consumer with one machine-checked schema.",
+      "verified": "2026-12-04"
+    },
+    {
+      "name": "c4-architecture",
+      "category": "system-design",
+      "tier": "domain",
+      "type": "agent-skill",
+      "source": "softaworks/agent-toolkit",
+      "skill": "c4-architecture",
+      "use_when": "Drawing architecture, system-context or container diagrams in Mermaid.",
+      "verified": "2026-12-04"
     }
   ]
 }
